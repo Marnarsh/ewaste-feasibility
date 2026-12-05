@@ -1,0 +1,55 @@
+{
+  "reviewer": "engineering-independent-review",
+  "reviewed_at": "2026-12-05",
+  "scope": "Independent bounded desk-research review of market and regulatory files. Acceptance means documented sources, qualified interpretations, limitations and follow-on uncertainties; it does not approve a venture, legal classification, safety case, shipment, spending, or pilot.",
+  "reviews": [
+    {
+      "file": "research/market.json",
+      "accepted": true,
+      "criteria_results": {
+        "Primary sources and limitations documented": true,
+        "Uncertainties and next actions recorded": true
+      },
+      "findings": [
+        {"index": 0, "status": "accepted", "reason": "EPA Vape Aware source independently reopened; supports school/retailer collection and transport-service precedent, not local willingness to pay."},
+        {"index": 1, "status": "accepted", "reason": "KTMB page independently reopened; lists both provider leads. The record correctly does not treat a directory as acceptance or permit verification."},
+        {"index": 2, "status": "accepted", "reason": "EPA school/business page independently reopened; generator-specific intake inference is reasonable and explicitly requires qualified review."},
+        {"index": 3, "status": "accepted", "reason": "EPA household tip sheet independently reopened; supports separate provenance and advance collection arrangements. PDF month was not independently rechecked."},
+        {"index": 4, "status": "accepted", "reason": "Suitable primary-source directory lead with explicit limitations; URL not independently reopened in this review."},
+        {"index": 5, "status": "accepted", "reason": "SBDC source independently reopened; confirms technical assistance and financing connections. No award or eligibility inferred."}
+      ],
+      "caveats": [
+        "No commercial demand, interview, firm equipment price, transport quotation, funding award or unit economics verified.",
+        "The school/business record's phrase 'EPA prohibits' should be read as the cited guidance's do-not instruction, not a complete legal opinion.",
+        "Contact details and provider permits need verification before outreach or contracting. All inquiries remain drafts requiring human approval.",
+        "Source and topic traceability must be mapped to actual requirement or assumption IDs by ingestion."
+      ]
+    },
+    {
+      "file": "research/regulatory.json",
+      "accepted": true,
+      "criteria_results": {
+        "Primary sources and limitations documented": true,
+        "Uncertainties and next actions recorded": true
+      },
+      "findings": [
+        {"index": 0, "status": "accepted", "reason": "EPA school/business source independently reopened. Supports nicotine/battery hazards and generator assessment; no site classification inferred."},
+        {"index": 1, "status": "accepted", "reason": "NDEP page independently reopened and its nonadoption statement located. Finding is appropriately framed as published guidance pending confirmation, not reconciled current law."},
+        {"index": 2, "status": "accepted", "reason": "Appropriate agency consultation lead with no response claimed; source not independently reopened in this review."},
+        {"index": 3, "status": "accepted", "reason": "Appropriate bounded federal battery guidance finding with explicit mixed-vape and state limitations; source not independently reopened in this review."},
+        {"index": 4, "status": "accepted", "reason": "Accepted as original agent's bounded source-based transport lead. Reviewer PDF retrieval failed; exact page text was not independently verified. No operational reliance authorized."},
+        {"index": 5, "status": "accepted", "reason": "EPA household source independently reopened; confirms origin distinction and separation from business-generated waste."},
+        {"index": 6, "status": "accepted", "reason": "Redwood consumer page independently reopened and restrictions confirmed; correctly classified as supplier policy, not commercial vape acceptance."},
+        {"index": 7, "status": "accepted", "reason": "A contact channel is correctly limited to a prospect, with no acceptance or pricing inferred; source not independently reopened in this review."}
+      ],
+      "caveats": [
+        "Current Nevada rule adoption, facility role, generator counting and local fire requirements remain mandatory written-consultation gates.",
+        "The 2024 PHMSA guide is not an exhaustive statement of December 2026 law and does not validate any specific collection package.",
+        "Redwood's consumer restrictions and broader smart-bin marketing describe different programs. Resolve the apparent policy difference by program-specific written acceptance, including nicotine/cannabis residues and media.",
+        "No qualified legal opinion, transporter acceptance, waste profile approval or safety validation is supplied."
+      ]
+    }
+  ],
+  "overall_recommendation": "Accept these two research tasks for bounded desk-research completion. Keep advancement on HOLD pending safety, regulatory and downstream acceptance gates. Prioritize approval of concrete consultation drafts and quote requests; do not begin physical collection.",
+  "review_limitations": "Independent reviewer checked structure and every finding's scope and caveats, and reopened selected critical primary sources. This was not exhaustive source reproduction, a regulatory determination, or a review of engineering.json, which this reviewer authored."
+}

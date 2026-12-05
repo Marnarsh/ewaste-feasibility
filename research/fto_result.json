@@ -1,0 +1,114 @@
+{
+  "execution_id": "RUN-8d7f3eca8168",
+  "agent": "ip",
+  "status": "Under review",
+  "summary": "Both-architecture assessment completed for independent technical review; formal legal FTO determination remains unresolved.",
+  "findings": [
+    {
+      "title": "US20250065162A1 \u2014 publication and claims",
+      "url": "https://patents.google.com/patent/US20250065162A1/en",
+      "publication_date": "2025-02-27",
+      "retrieved_at": "2026-12-05",
+      "evidence": "U.S. application 18/809,874; published claims 1, 8 and 15 screened.",
+      "interpretation": "See FTO_ASSESSMENT.md for conditional architecture comparison; no clearance conclusion.",
+      "confidence": "medium",
+      "limitations": "Current official status unverified. Published claims are not treated as issued rights.",
+      "agent": "ip",
+      "kind": "verified finding",
+      "related_ids": [
+        "REQ-3842526a662f",
+        "ASS-f799b4032e14",
+        "ASS-17502ae73c01"
+      ]
+    },
+    {
+      "title": "WO2025043120A1 \u2014 publication and claims",
+      "url": "https://patents.google.com/patent/WO2025043120A1/en",
+      "publication_date": "2025-02-27",
+      "retrieved_at": "2026-12-05",
+      "evidence": "PCT family lead links U.S. application 18/809,874.",
+      "interpretation": "See FTO_ASSESSMENT.md for conditional architecture comparison; no clearance conclusion.",
+      "confidence": "medium",
+      "limitations": "PCT status label does not establish termination of U.S. rights.",
+      "agent": "ip",
+      "kind": "verified finding",
+      "related_ids": [
+        "REQ-3842526a662f",
+        "ASS-f799b4032e14",
+        "ASS-17502ae73c01"
+      ]
+    },
+    {
+      "title": "US11581601B1 \u2014 publication and claims",
+      "url": "https://patents.google.com/patent/US11581601B1/en",
+      "publication_date": "2023-02-14",
+      "retrieved_at": "2026-12-05",
+      "evidence": "Issued system publication; selected independent-claim limitations screened.",
+      "interpretation": "See FTO_ASSESSMENT.md for conditional architecture comparison; no clearance conclusion.",
+      "confidence": "medium",
+      "limitations": "Maintenance, ownership, complete prosecution and equivalents unverified.",
+      "agent": "ip",
+      "kind": "verified finding",
+      "related_ids": [
+        "REQ-3842526a662f",
+        "ASS-f799b4032e14",
+        "ASS-17502ae73c01"
+      ]
+    },
+    {
+      "title": "US12665244B2 \u2014 publication and claims",
+      "url": "https://patents.google.com/patent/US12665244B2/en",
+      "publication_date": "2026-06-23",
+      "retrieved_at": "2026-12-05",
+      "evidence": "Additional Fike divisional grant publication; method claims 1 and 2 screened.",
+      "interpretation": "See FTO_ASSESSMENT.md for conditional architecture comparison; no clearance conclusion.",
+      "confidence": "medium",
+      "limitations": "Official current legal status and complete family unverified.",
+      "agent": "ip",
+      "kind": "verified finding",
+      "related_ids": [
+        "REQ-3842526a662f",
+        "ASS-f799b4032e14",
+        "ASS-17502ae73c01"
+      ]
+    },
+    {
+      "title": "US20260034566A1 \u2014 publication and claims",
+      "url": "https://patents.google.com/patent/US20260034566A1/en",
+      "publication_date": "2026-02-05",
+      "retrieved_at": "2026-12-05",
+      "evidence": "Published application claims screened; claim 5 dependency wording flagged.",
+      "interpretation": "See FTO_ASSESSMENT.md for conditional architecture comparison; no clearance conclusion.",
+      "confidence": "medium",
+      "limitations": "Pending label is secondary-source information; no current official prosecution record obtained.",
+      "agent": "ip",
+      "kind": "verified finding",
+      "related_ids": [
+        "REQ-3842526a662f",
+        "ASS-f799b4032e14",
+        "ASS-17502ae73c01"
+      ]
+    },
+    {
+      "title": "Both-architecture preliminary FTO assessment",
+      "url": "document:FTO_ASSESSMENT.md",
+      "publication_date": "2026-12-05",
+      "retrieved_at": "2026-12-05",
+      "evidence": "Scoped technical claim screening and documented official-status access gaps.",
+      "interpretation": "Neither architecture is cleared; A needs priority mapping and B depends on explicit assumed exclusions.",
+      "confidence": "low",
+      "limitations": "Preliminary assessment only; not an attorney-issued opinion; no final product or exhaustive search.",
+      "agent": "ip",
+      "kind": "engineering judgment",
+      "related_ids": [
+        "REQ-3842526a662f",
+        "ASS-f799b4032e14",
+        "ASS-17502ae73c01"
+      ]
+    }
+  ],
+  "unresolved": [
+    "Freeze both architecture specifications for full claim mapping",
+    "Expand U.S. patent search and obtain counsel evaluation of final claims, equivalents and family rights"
+  ]
+}

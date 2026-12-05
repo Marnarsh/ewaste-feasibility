@@ -1,0 +1,62 @@
+{
+  "assessment_date": "2026-12-05",
+  "agent": "fto_status",
+  "scope": "Bounded U.S. family and status verification attempt for three discovery leads; preliminary research, not an attorney opinion or launch clearance.",
+  "status": "Official legal-status verification blocked; secondary-source family leads identified",
+  "sources": [
+    {
+      "title": "WO2025043120A1 — Battery collection and transport system with automated fire suppression",
+      "url": "https://patents.google.com/patent/WO2025043120A1/en",
+      "publication_date": "2025-02-27",
+      "retrieved_at": "2026-12-05",
+      "evidence": "The publication describes priority through U.S. application 18/809,874. Its family references identify US20250065162A1. The opened page displays Ceased for the PCT record, while a search-index result displayed Pending.",
+      "interpretation": "Investigate the U.S. application separately. Neither the PCT label nor the inconsistent cached status establishes termination of U.S. rights.",
+      "confidence": "medium",
+      "limitations": "Secondary-hosted record; status and family completeness not officially verified. Search-index and opened-page status differ.",
+      "kind": "verified finding",
+      "agent": "fto_status"
+    },
+    {
+      "title": "US20250065162A1 — Battery collection and transport system with automated fire suppression",
+      "url": "https://patents.google.com/patent/US20250065162A1/en",
+      "publication_date": "2025-02-27",
+      "retrieved_at": "2026-12-05",
+      "evidence": "The opened record identifies application 18/809,874, filing 2024-08-20, Redwood Materials as listed assignee, and a Pending label. It links to PCT/US2024/043491.",
+      "interpretation": "This is the direct U.S. Redwood lead for claim comparison and prosecution monitoring. Do not substitute the WO status for its U.S. status.",
+      "confidence": "medium",
+      "limitations": "No Patent Center file wrapper, amended claims, grant status, continuity completeness or assignment chain was verified. Pending is Google's label, not a legal conclusion.",
+      "kind": "verified finding",
+      "agent": "fto_status"
+    },
+    {
+      "title": "US12665244B2 — Fire suppression system for lithium-ion battery containers",
+      "url": "https://patents.google.com/patent/US12665244B2/en",
+      "publication_date": "2026-06-23",
+      "retrieved_at": "2026-12-05",
+      "evidence": "The retrieved record identifies application 18/154,960 as a divisional of 17/580,922 (US11581601B1). It lists grant/publication on 2026-06-23 and 21 method claims.",
+      "interpretation": "Include this divisional as a separate claim-comparison lead; its displayed publication date precedes the assessment date and is not future-dated. A screen of the parent alone misses this lead.",
+      "confidence": "medium",
+      "limitations": "Secondary-hosted publication and status data; grant/current enforceability and prosecution history not verified in the official record. No infringement or validity conclusion.",
+      "kind": "verified finding",
+      "agent": "fto_status"
+    }
+  ],
+  "official_access_attempts": [
+    {"url":"https://patentcenter.uspto.gov/applications/18809874","purpose":"Redwood U.S. prosecution, continuity and current claims","result":"Web tool reports URL not accessible; no official case data retrieved."},
+    {"url":"https://patentcenter.uspto.gov/applications/17580922","purpose":"Fike parent U.S. status, prosecution and continuity","result":"Web tool reports URL not accessible; no official case data retrieved."},
+    {"url":"https://patentcenter.uspto.gov/applications/19357587","purpose":"WesortAI U.S. pending case status and claim amendments","result":"Web tool reports URL not accessible; no official case data retrieved."},
+    {"url":"https://patentscope.wipo.int/search/en/WO2025043120","purpose":"Official PCT record and national phase verification","result":"Followed PatentScope link from the patent record; web tool reports URL not accessible."}
+  ],
+  "observations": [
+    "U.S. legal-status verification is incomplete for all three original discovery leads. No negative conclusion may be drawn from failed official retrieval.",
+    "Redwood US20250065162A1 and Fike US12665244B2 are additional records requiring assessment, not proof of blocking infringement.",
+    "The prior Google labels Active for US11581601B1 and Pending for US20260034566A1 remain unverified secondary indications; this task obtained no official confirmation.",
+    "No payment, outreach, account creation, confidential upload or legal commitment occurred."
+  ],
+  "required_follow_on": [
+    "Retrieve official Patent Center files for 18/809,874, 17/580,922, 18/154,960 and 19/357,587; establish status as of the intended activity date.",
+    "Obtain current issued or pending claims, amendments, office actions, continuity data, terminal disclaimers, maintenance-fee records where applicable, and assignment evidence.",
+    "Have qualified U.S. patent counsel compare frozen product and method details against relevant claims, including equivalents and prosecution-history effects, before reliance.",
+    "Expand the search beyond these families and refresh near design freeze and launch; this bounded pass is not an exhaustive FTO search."
+  ]
+}

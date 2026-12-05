@@ -1,0 +1,98 @@
+{
+  "findings": [
+    {
+      "title": "Boulder County Vape Aware offers a collection-service precedent",
+      "url": "https://www.epa.gov/electronics-batteries-management/battery-collection-action-case-study-vape-aware-e-cigarette",
+      "publication_date": null,
+      "retrieved_at": "2026-12-05",
+      "evidence": "EPA describes partnerships with schools and vape retailers, free collection bins and education, and contracted monthly retailer pickups after transport proved a participation barrier.",
+      "interpretation": "A Reno pilot can test paid logistics, reporting and training as its service value. This precedent does not establish Nevada authorization or local willingness to pay.",
+      "confidence": "high",
+      "limitations": "Publicly supported program; no verified commercial unit economics or Reno demand inferred.",
+      "agent": "market",
+      "kind": "verified finding",
+      "topics": ["US programs", "customer workflow", "pilot", "logistics"]
+    },
+    {
+      "title": "Local nonprofit identifies Reno/Sparks hazardous-waste provider leads",
+      "url": "https://ktmb-reno.squarespace.com/vape-disposal",
+      "publication_date": null,
+      "retrieved_at": "2026-12-05",
+      "evidence": "Keep Truckee Meadows Beautiful lists Graymar Environmental and Hero Environmental as hazardous-waste processing services for Reno/Sparks and references a joint KTMB/NNPH report on disposal barriers in Washoe County.",
+      "interpretation": "KTMB and Northern Nevada Public Health are interview leads; Graymar and Hero are downstream qualification and quotation leads.",
+      "confidence": "medium",
+      "limitations": "Directory inclusion is not confirmation that either provider currently accepts intact vapes, school waste, damaged devices or particular quantities. No prices, capacity, permits or agreement verified.",
+      "agent": "market",
+      "kind": "verified finding",
+      "topics": ["Reno", "interview targets", "downstream", "cost unknowns"]
+    },
+    {
+      "title": "Schools and businesses require generator-specific intake",
+      "url": "https://www.epa.gov/hw/how-safely-dispose-e-cigarettes-information-schools-and-small-businesses",
+      "publication_date": null,
+      "retrieved_at": "2026-12-05",
+      "evidence": "EPA instructs schools and businesses to store collected devices safely and determine their hazardous-waste generator category. Disposal options depend on hazardous-waste generation each calendar month. EPA prohibits trash/recycling disposal and rinsing nicotine liquid out of devices in its guidance.",
+      "interpretation": "Customer onboarding should capture generator identity, waste origin, other hazardous streams, monthly quantities, condition and approved destination before service activation. Classification requires qualified review.",
+      "confidence": "high",
+      "limitations": "Federal guidance is not a site-specific Nevada determination; no school procurement, volume or price interview performed.",
+      "agent": "market",
+      "kind": "verified finding",
+      "topics": ["schools", "commercial customers", "workflow", "compliance"]
+    },
+    {
+      "title": "Household collection requires a separate program pathway",
+      "url": "https://www.epa.gov/electronics-batteries-management/battery-collection-tip-sheet-safely-collecting-and-managing-e",
+      "publication_date": "2026-05",
+      "retrieved_at": "2026-12-05",
+      "evidence": "EPA recommends arranging an HHW facility agreement or hazardous-waste transporter before household collection, checking state/local collection requirements, and separating household devices from commercially generated waste. Guidance advises against embedded-battery removal and common-carrier shipment.",
+      "interpretation": "An interview-only pilot should precede any physical collection. Household and institutional origins need separate records and acceptance decisions; generic battery-bin procurement is insufficient.",
+      "confidence": "high",
+      "limitations": "Tip-sheet publication month taken from its linked May 2026 PDF. Local permissions, transporter terms and packaging costs remain unresolved.",
+      "agent": "market",
+      "kind": "verified finding",
+      "topics": ["household", "pilot", "packaging", "equipment", "transport"]
+    },
+    {
+      "title": "Nevada recycling directory routes Washoe County inquiries locally",
+      "url": "https://www.ndep.nv.gov/nevada-recycles/recycle/where-can-i-recycle",
+      "publication_date": null,
+      "retrieved_at": "2026-12-05",
+      "evidence": "NDEP publishes county-specific waste/recycling resources and points Washoe County household hazardous-waste users to KTMB's guide. It states services differ across counties.",
+      "interpretation": "Use NDEP and local authorities to validate the intended service geography and household versus commercial pathways rather than extrapolating from another Nevada county.",
+      "confidence": "high",
+      "limitations": "Directory resources do not establish vape-specific acceptance, commercial eligibility, permit status or service price.",
+      "agent": "market",
+      "kind": "verified finding",
+      "topics": ["Nevada", "pilot", "service geography"]
+    },
+    {
+      "title": "Nevada SBDC offers capital-readiness support",
+      "url": "https://nevadasbdc.org/ssbci/",
+      "publication_date": null,
+      "retrieved_at": "2026-12-05",
+      "evidence": "Nevada SBDC describes no-cost technical assistance, financial planning and connections to Battle Born Growth microloan, loan-participation, collateral-support and venture programs. Reno-based specialists are listed.",
+      "interpretation": "Seek advisory review of the quote-based financial model before assuming debt or grant support. Advisory availability is not a funding award.",
+      "confidence": "high",
+      "limitations": "Venture eligibility, current application windows, underwriting and available capital were not verified. No funding included as committed revenue.",
+      "agent": "market",
+      "kind": "verified finding",
+      "topics": ["funding", "business resources", "Reno"]
+    }
+  ],
+  "unresolved": [
+    "No interviews conducted; no verified Reno device volume, paying customer, price tolerance or letter of intent.",
+    "Obtain written downstream acceptance by waste origin, chemistry, nicotine/cannabis contamination, damage condition and batch size, plus transporter qualification.",
+    "Obtain itemized quotes for approved containers, absorbent or protective materials, labels, PPE, training, pickup minimums, mileage, manifests, processing, residues and rejected loads.",
+    "Obtain site/fire review, insurance, facility, permit and emergency-response cost inputs before collection or processing.",
+    "School procurement cycle, budget owner, current disposal spend, monthly confiscation counts and recordkeeping pain points remain unknown.",
+    "Recovery yield, commodity value, contamination deductions and battery-reuse product liability are unvalidated; do not use speculative salvage revenue as a viability conclusion.",
+    "Confirm whether any Nevada-specific grant is currently open and this venture eligible; no grant commitment assumed."
+  ],
+  "inquiries": [
+    {"organization": "Keep Truckee Meadows Beautiful / Northern Nevada Public Health", "draft": "Draft only: We are assessing a Reno vape-waste collection service. Could we interview your team about local disposal barriers, existing programs, household versus school pathways, and unmet service needs? We are not collecting devices at this stage.", "purpose": "Validate problem and identify local stakeholders without claiming authorization."},
+    {"organization": "Graymar Environmental / Hero Environmental", "draft": "Draft only: Please advise whether you currently accept intact nicotine vape devices from households, schools and retailers in Reno. Please provide acceptance exclusions, damaged-device requirements, permitted downstream destination, transport and packaging requirements, itemized minimum and variable charges, and quote validity. This is a feasibility inquiry, not a shipment request.", "purpose": "Qualify downstream pathway and obtain evidence for costs."},
+    {"organization": "Washoe County School District, proposed interview target; specific contact not verified", "draft": "Draft only: May we interview your facilities, safety and procurement teams about confiscated-device volumes, current disposal arrangements, staff time, budget ownership and service requirements? We request aggregated operational data only, with no student-identifying information.", "purpose": "Validate school workflow and willingness to pay; target status is a hypothesis."},
+    {"organization": "Nevada SBDC Reno / SSBCI technical assistance", "draft": "Draft only: We are developing a quote-based feasibility model for a Reno hazardous-device collection service. Could an advisor review startup costs, insurance and working-capital assumptions and identify applicable capital-readiness programs? No funding eligibility or award is assumed.", "purpose": "Obtain business-model and capital-readiness review."},
+    {"organization": "NDEP and relevant Washoe County/local fire authority", "draft": "Draft only: Before operating, we seek a written scoping discussion of requirements for separate household and institutional vape collection, temporary storage, third-party transport and downstream acceptance. Which authorizations and site reviews apply, and which activities require a licensed contractor? No collection or processing has begun.", "purpose": "Resolve regulatory and site constraints before pilot activation."}
+  ]
+}

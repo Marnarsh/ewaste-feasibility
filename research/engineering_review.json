@@ -1,0 +1,25 @@
+{
+  "accepted": true,
+  "reviewer": "independent-regulatory-review",
+  "reviewed_at": "2026-12-05",
+  "rationale": "Accepted as bounded preliminary desk research with limitations, not as product feasibility, safety validation or a patent legal opinion. The record distinguishes vendor assertions, patent publication observations and engineering hypotheses, provides provenance and states major gaps. Independent spot checks confirmed metadata for all three patent publications and Redwood's stated 300 Wh intake and sensing features; manufacturer-indexed CellBlock safety information corroborates recycled-glass composition. No acceptance of commercial vape waste or isolation media is established.",
+  "caveats": [
+    "This review does not establish novelty, infringement, freedom to operate, patent enforceability or current official legal status. Google patent-hosted publication text is a discovery source; official registers and professional claim mapping remain required.",
+    "The partial DENIOS manual evidence is explicitly limited and must not become a handling specification or procurement approval.",
+    "Removability, chemical compatibility, propagation prevention and reuse remain unvalidated. Approval of desk research does not authorize physical tests or external inquiries.",
+    "The source artifact contains 11 findings but only eight external sources. Current orchestrator max_sources validation counts findings; import must budget at least 11 or split the work, normalize internal: references to document:, and attach valid related_ids."
+  ],
+  "per_finding_concerns": [
+    {"finding":1,"concern":"Supplier claim classification is appropriate; Canadian announcement is not evidence of U.S. site compliance or unique market-first status."},
+    {"finding":2,"concern":"Redwood indexed announcement corroborates intake, sensing and telemetry. Do not transfer vendor compliance assertions or infer whole-vape acceptance. Specific suppression-media configuration requires technical documentation."},
+    {"finding":3,"concern":"Publication date, assignee and listed priority confirmed at https://patents.google.com/patent/WO2025043120A1/en . Displayed PCT status cannot settle national-family rights; no FTO conclusion."},
+    {"finding":4,"concern":"Publication date, listed applicants and priority confirmed at https://patents.google.com/patent/US20260034566A1/en . Detection/sorting relevance is broad; gravity-routing claim overlap remains unknown."},
+    {"finding":5,"concern":"Grant publication, Fike attribution and date confirmed at https://patents.google.com/patent/US11581601B1/en . Current scope, continuations and enforceability were not assessed."},
+    {"finding":6,"concern":"Main product page failed direct retrieval during review; indexed manufacturer safety information corroborates recycled glass at https://cellblockfcs.com/wp-content/uploads/2021/12/cellblockex-sds-2021.pdf . No system performance independently established."},
+    {"finding":7,"concern":"Full referenced manual not independently obtained. Retain medium confidence and explicit excerpt limitation; retrieve current manual before relying on detailed reuse limits."},
+    {"finding":8,"concern":"Catalog availability is a sourcing lead, not a quote or approval of modified shipping packaging."},
+    {"finding":9,"concern":"Useful comparison framework; no measured ranking, cost advantage or safety superiority established."},
+    {"finding":10,"concern":"Hypothesis classification appropriately prevents unsupported material-family claims from being treated as validated findings."},
+    {"finding":11,"concern":"Risk hypotheses are reasonable for scoping; no quantitative FMEA, validated controls or completed safety case exists."}
+  ]
+}
