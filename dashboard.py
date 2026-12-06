@@ -14,6 +14,7 @@ import os
 import streamlit as st
 
 from platform_core import Platform, REGISTERS, ROOT
+from bootstrap import ensure_research_database
 
 
 st.set_page_config(page_title="E-Waste | Feasibility", page_icon="♻", layout="wide")
@@ -44,7 +45,7 @@ def browse(p, table, key, editable=False):
     filtered = [r for r in rows if (not query or query in json.dumps(r, ensure_ascii=False).casefold())
                 and (not selected or r.get("status") in selected)]
     st.caption(f"{len(filtered)} of {len(rows)} records · export includes the current filters")
-    st.dataframe(filtered, width="stretch", hide_index=True)
+    st.dataframe(filtered, width="stretch", hide_index=True, alt=f"Filtered {table.replace('_', ' ')} records; inspect an individual record below for full details.")
     st.download_button("Download filtered CSV", csv_text(filtered), f"{table}.csv", "text/csv", key=f"csv_{key}")
     identifiable = [r for r in filtered if r.get("id")]
     if not identifiable:
@@ -56,7 +57,7 @@ def browse(p, table, key, editable=False):
         st.json({k: parsed(v) if k in {"details", "criteria", "result", "payload", "criteria_results"} else v for k, v in record.items()})
         links = [r for r in p.rows("links") if ident in (r["from_id"], r["to_id"])]
         if links:
-            st.dataframe(links, width="stretch", hide_index=True)
+            st.dataframe(links, width="stretch", hide_index=True, alt="Traceability links connecting the selected record to supporting project records.")
     if editable:
         with st.expander("Edit details · named human required"):
             st.caption("Only this register record's details can change here. Status, identity, task state and evidence stay under their controlled workflows. Edits are audited; they do not validate a gate.")
@@ -93,16 +94,20 @@ def overview(p):
         {"Gate": "Regulatory viability", "State": "Unresolved", "Required evidence": "Written jurisdiction- and activity-specific determination"},
         {"Gate": "Downstream acceptance", "State": "Unresolved", "Required evidence": "Written acceptance of actual feedstock and residues"},
         {"Gate": "Customer and unit economics", "State": "Unresolved", "Required evidence": "Interviews, willingness to pay, quotations and measured operating inputs"},
-    ], width="stretch", hide_index=True)
+    ], width="stretch", hide_index=True, alt="All four advancement gates remain unresolved; each row identifies evidence still required.")
     st.caption("Conservative preliminary scorecard, not an automated Go calculation. A favorable what-if model cannot override a mandatory gate.")
     st.markdown("### Prioritized work")
     remaining = sorted([t for t in tasks if t["status"] not in {"Complete", "Superseded"}], key=lambda t: t["priority"])
-    st.dataframe([{k: t[k] for k in ["id", "title", "agent", "priority", "status"]} for t in remaining], width="stretch", hide_index=True)
+    st.dataframe([{k: t[k] for k in ["id", "title", "agent", "priority", "status"]} for t in remaining], width="stretch", hide_index=True, alt="Unfinished research and approval tasks ordered by priority.")
     st.download_button("Download preliminary Markdown report", p.report(), "PRELIMINARY_REPORT.md", "text/markdown")
 
 
-def approval_view(p):
+def approval_view(p, editable=False):
     st.subheader("Human approval queue")
+    if not editable:
+        st.info("Read-only view. These are unsent inquiry drafts; approvals can only be recorded in the trusted local workspace.")
+        browse(p, "approvals", "approval_history")
+        return
     st.warning("Local trust boundary: names are self-asserted, not authenticated. Use only on a trusted local machine. An approval records permission for the displayed scope; it does not send a message, spend money or perform a physical activity.")
     pending = {a["id"]: a for a in p.rows("approvals") if a["status"] == "Pending"}
     if pending:
@@ -132,10 +137,10 @@ def approval_view(p):
         browse(p, "approvals", "approval_history")
 
 
-def financial_view(p):
+def financial_view(p, editable=False):
     st.subheader("Financial assumptions and what-if model")
     st.info("Hypothetical inputs only. No supplier quotation, customer commitment, grant award or validated yield is implied. Zero defaults mean unprovided inputs, not zero real costs.")
-    browse(p, "financial_assumptions", "finance", editable=True)
+    browse(p, "financial_assumptions", "finance", editable=editable)
     st.markdown("### Illustrative monthly service scenario")
     st.caption("Consult the seeded assumptions above. Inputs below are independent, temporary scenarios and are never written to the register.")
     c1, c2, c3 = st.columns(3)
@@ -157,19 +162,31 @@ def financial_view(p):
 
 
 def main():
-    p = Platform(os.environ.get("EWASTE_DB", str(ROOT / "feasibility.db")))
+    db_path = os.environ.get("EWASTE_DB", str(ROOT / "feasibility.db"))
+    editable = os.environ.get("EWASTE_ALLOW_EDITS", "0") == "1"
+    try:
+        ensure_research_database(db_path)
+    except Exception:
+        st.error("The published research could not be initialized. No existing records were replaced. Check the server logs and retry.")
+        import logging
+        logging.getLogger(__name__).exception("Research initialization failed")
+        st.stop()
+    p = Platform(db_path)
+    if not editable:
+        p.db.execute("PRAGMA query_only=ON")
     try:
         st.title("E-Waste Venture")
         st.caption("FEASIBILITY WORKSPACE · RENO / NEVADA · EVIDENCE BEFORE COMMITMENT")
         st.sidebar.title("Review workspace")
-        page = st.sidebar.radio("Navigate", ["Decision overview", "Registers", "Evidence explorer", "Human approvals", "Financial what-if"])
-        st.sidebar.caption("Trusted local review only. No background agents or external actions run from this dashboard.")
+        page = st.sidebar.radio("Navigate", ["Decision overview", "Registers", "Evidence explorer", "Human approvals", "Financial what-if"], key="navigation")
+        st.sidebar.caption("Trusted local editing enabled." if editable else "Read-only research view. Published findings load automatically; no sign-offs or edits are accepted here.")
+        st.sidebar.caption("No background agents or external actions run from this dashboard.")
         if page == "Decision overview":
             overview(p)
         elif page == "Human approvals":
-            approval_view(p)
+            approval_view(p, editable=editable)
         elif page == "Financial what-if":
-            financial_view(p)
+            financial_view(p, editable=editable)
         elif page == "Evidence explorer":
             st.subheader("Evidence and source provenance")
             table = st.selectbox("Evidence view", ["evidence", "sources", "links", "reviews"])
@@ -187,8 +204,8 @@ def main():
                 for record in p.rows(table):
                     details=parsed(record['details'])
                     matrix.append({'Record':record['title'],'Status':record['status'],**(details if isinstance(details,dict) else {'Details':details})})
-                st.dataframe(matrix,width="stretch",hide_index=True)
-            browse(p, table, table, editable=table in REGISTERS)
+                st.dataframe(matrix,width="stretch",hide_index=True,alt=f"Comparison of {labels[table].lower()} with current status and recorded uncertainties.")
+            browse(p, table, table, editable=editable and table in REGISTERS)
     finally:
         p.db.close()
 

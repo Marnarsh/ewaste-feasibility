@@ -12,9 +12,21 @@ For reproducible dependencies use `requirements-lock.txt`; `requirements.txt` pr
 
 ## Install and run on Windows
 
-For a fresh GitHub checkout, initialize a local database with `platform_core.py init`.
-To populate the published preliminary research and FTO assessment, run the following
-after installing dependencies:
+The dashboard now initializes an absent or empty database automatically from the
+committed research artifacts, including the FTO follow-up. No database upload or
+cloud secret is needed. Existing populated databases are preserved. First startup
+loads 31 evidence records, five patent records and 12 pending drafts; it performs
+no web research, external contact or paid API calls. Concurrent sessions share one
+initialization, and failed builds leave the target empty so startup can retry.
+
+The dashboard is **read-only by default**, including on Streamlit Community Cloud.
+The Windows launcher enables trusted local editing with `EWASTE_ALLOW_EDITS=1`.
+Do not set that flag on a public deployment: it is not authentication. Public
+visitors can search, export and use temporary financial scenarios, but cannot
+record approvals or modify registers. Hosted SQLite is disposable: after a cloud
+reset the app rebuilds the published research, not private local project changes.
+
+For manual import outside the dashboard, run the following after installing dependencies:
 
 ```powershell
 .\.venv\Scripts\python.exe ingest_initial.py

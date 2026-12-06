@@ -9,8 +9,8 @@ from pathlib import Path
 from platform_core import Platform, ROOT, digest
 from seed import seed, TOPICS
 
-def run(p):
-    seed(p)
+def run(p, *, write_artifacts=True):
+    seed(p, write_artifacts=write_artifacts)
     artifacts={a:json.loads((ROOT/'research'/file).read_text(encoding='utf-8-sig')) for a,file in
       [('market','market.json'),('regulatory','regulatory.json'),('systems','engineering.json')]}
     requirements={r['title']:r['id'] for r in p.rows('requirements')}
@@ -68,6 +68,7 @@ def run(p):
                 if e['agent']=='regulatory' or e['kind']=='engineering judgment': p.link(e['id'],r['id'],'informs')
         # Follow-on work is deliberately left for a separately authorized bounded cycle.
         p.audit('initial_cycle_stopped',{'reason':'15 requested preliminary topics imported and independently reviewed; no follow-on dispatch or external action','spending':0})
-    (ROOT/'PRELIMINARY_REPORT.md').write_text(p.report(),encoding='utf-8')
+    if write_artifacts:
+        (ROOT/'PRELIMINARY_REPORT.md').write_text(p.report(),encoding='utf-8')
 
 if __name__=='__main__': run(Platform())

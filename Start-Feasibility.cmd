@@ -1,5 +1,6 @@
 @echo off
 cd /d "%~dp0"
+set "EWASTE_ALLOW_EDITS=1"
 if not exist ".venv\Scripts\python.exe" (
   echo Run the setup commands in README.md first.
   pause

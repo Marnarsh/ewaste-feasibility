@@ -26,8 +26,9 @@ SOURCES=[
  ('US20260034566A1','2026-02-05','Published application claims screened; claim 5 dependency wording flagged.',
   'Pending label is secondary-source information; no current official prosecution record obtained.')]
 
-def run():
-    p=Platform()
+def run(p=None, *, write_artifacts=True, quiet=False):
+    owns_connection=p is None
+    p=p or Platform()
     title='Preliminary U.S. FTO assessment of both collection architectures — 2026-12-05'
     with p.db:
         req=next(r['id'] for r in p.rows('requirements') if r['title']=='IP professional review')
@@ -60,7 +61,8 @@ def run():
           'summary':'Both-architecture assessment completed for independent technical review; formal legal FTO determination remains unresolved.',
           'findings':findings,'unresolved':['Freeze both architecture specifications for full claim mapping',
           'Expand U.S. patent search and obtain counsel evaluation of final claims, equivalents and family rights']}
-        (ROOT/'research'/'fto_result.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+        if write_artifacts:
+            (ROOT/'research'/'fto_result.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
         p.import_result(result)
     review_path=ROOT/'research'/'fto_review.json'
     if review_path.exists() and p.get_task(task)['status']=='Under review':
@@ -86,8 +88,11 @@ def run():
           owner='ip',status='Preliminary assessment')
         p.link(req,decision,'gates'); p.link(task,decision,'informs'); p.link(blocked,decision,'blocks')
         p.audit('fto_assessment_registered',{'task':task,'scope':'Both architectures, United States','legal_clearance':False,'external_actions':0})
-    (ROOT/'PRELIMINARY_REPORT.md').write_text(p.report(),encoding='utf-8')
-    print(json.dumps({'task':task,'status':p.get_task(task)['status'],'official_status_task':blocked,'integrity':p.db.execute('PRAGMA integrity_check').fetchone()[0]}))
-    p.db.close()
+    if write_artifacts:
+        (ROOT/'PRELIMINARY_REPORT.md').write_text(p.report(),encoding='utf-8')
+    if not quiet:
+        print(json.dumps({'task':task,'status':p.get_task(task)['status'],'official_status_task':blocked,'integrity':p.db.execute('PRAGMA integrity_check').fetchone()[0]}))
+    if owns_connection:
+        p.db.close()
 
 if __name__=='__main__': run()

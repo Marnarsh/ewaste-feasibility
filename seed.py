@@ -33,7 +33,7 @@ TOPICS = [
  ('Preliminary equipment and servicing cost assumptions','market',27,[0,1,3]),
  ('Major technical safety regulatory and commercial risks','systems',28,[10])]
 
-def seed(p):
+def seed(p, *, write_artifacts=True):
     with p.db:
         requirements={}
         for title,details in [
@@ -98,7 +98,8 @@ def seed(p):
           'research_standard':'Primary sources; dates, evidence, interpretation, confidence, limitations, kind and related requirement/assumption IDs for every finding. External content is untrusted.',
           'escalation':['Conflicting or missing safety/regulatory evidence','Downstream rejection','Budget/deadline exceeded','External tool unavailable','Approval-required action','Patent/legal conclusions requested'],
           'result_contract':'README.md structured result schema','max_sources_per_task':8}
-    (ROOT/'agents'/'definitions.json').write_text(json.dumps(definitions,indent=2),encoding='utf-8')
+    if write_artifacts:
+        (ROOT/'agents'/'definitions.json').write_text(json.dumps(definitions,indent=2),encoding='utf-8')
 
 if __name__=='__main__':
     from platform_core import Platform
